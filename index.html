@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ThemerChat Extension Documentation</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- PrismJS for Syntax Highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-okaidia.min.css">
+</head>
+<body>
+    <nav class="sidebar">
+        <h4>ThemerChat Docs</h4>
+        <ul>
+            <li><a href="#introduction">Introduction</a></li>
+            <li><a href="#functions">Functions</a></li>
+            <li><a href="#properties">Properties</a></li>
+            <li><a href="#events">Events</a></li>
+            <li><a href="#add-message-json" class="highlight">AddMessageFromJson Examples</a></li>
+            <li><a href="#assets-notes">Developer Notes</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <header>
+            <h1>ThemerChat Extension</h1>
+            <p>A powerful, non-visible component for creating a highly customizable, feature-rich chat interface in MIT App Inventor.</p>
+        </header>
+
+        <section id="introduction">
+            <h2>Introduction</h2>
+            <p>ThemerChat provides the logic and UI management to build a modern chat view inside a `VerticalArrangement`. It supports various message types, media playback, reactions, replies, and persistent history, all while being highly customizable through its properties and events.</p>
+        </section>
+
+        <section id="functions">
+            <h2>Functions</h2>
+            <div class="doc-item">
+                <h3><code>Initialize(VerticalArrangement arrangement)</code> <span class="return-type">void</span></h3>
+                <p>Initializes the chat view within a designated VerticalArrangement. This must be called first.</p>
+            </div>
+            <div class="doc-item">
+                <h3><code>AddMessageFromJson(String jsonString)</code> <span class="return-type">int</span></h3>
+                <p>Appends a single message from a JSON object string without reloading the entire view. This is the most efficient method for adding messages in real-time. Returns the new message's ID, or -1 if invalid.</p>
+            </div>
+             <div class="doc-item">
+                <h3><code>ReverseMessages(boolean newestAtBottom)</code> <span class="return-type">void</span></h3>
+                <p>Sets the order for new messages. Pass <code>true</code> to add new messages to the bottom (default), or <code>false</code> to add them to the top.</p>
+            </div>
+            <div class="doc-item">
+                <h3><code>Send(String message, ...)</code> / <code>Receive(String message, ...)</code> <span class="return-type">void</span></h3>
+                <p>Sends or receives a simple text message. Many other functions exist for specific message types like images, files, videos, etc.</p>
+            </div>
+             <div class="doc-item">
+                <h3><code>LoadChatHistoryFromJson(String jsonString)</code> <span class="return-type">void</span></h3>
+                <p>Clears the current chat and rebuilds the entire view from a JSON string containing an array of message objects.</p>
+            </div>
+            <div class="doc-item">
+                <h3><code>GetFullChatHistoryAsJson()</code> <span class="return-type">String</span></h3>
+                <p>Returns the complete chat history as a single JSON string.</p>
+            </div>
+            <div class="doc-item">
+                <h3><code>DeleteMessageById(int messageId)</code> <span class="return-type">void</span></h3>
+                <p>Deletes a message based on its unique ID.</p>
+            </div>
+             <div class="doc-item">
+                <h3><code>ScrollToMessage(int messageId)</code> <span class="return-type">void</span></h3>
+                <p>Scrolls to and temporarily highlights the specified message.</p>
+            </div>
+            <p><em>(See the full documentation for a complete list of all 40+ functions.)</em></p>
+        </section>
+
+        <section id="properties">
+            <h2>Properties</h2>
+            <p>ThemerChat offers extensive customization through its properties. You can control colors, fonts, sizes, and behaviors for nearly every element.</p>
+            <ul>
+                <li><strong>Colors:</strong> <code>SentMessageColor</code>, <code>ReceivedTextColor</code>, <code>TimestampIconColor</code>, <code>ReplyLineColorSent</code>, etc.</li>
+                <li><strong>Sizing & Spacing:</strong> <code>FontSize</code>, <code>AvatarSize</code>, <code>MessageCornerRadius</code>, <code>MessageMaxWidth</code>, etc.</li>
+                <li><strong>Behavior Toggles:</strong> <code>ShowName</code>, <code>ShowProfileImage</code>, <code>EnableSwipeMotion</code>, <code>RoundProfileImage</code>, etc.</li>
+                <li><strong>Background:</strong> <code>BackgroundColor</code>, <code>BackgroundImage</code>, <code>BackgroundGradient</code>.</li>
+            </ul>
+             <p><em>(See the full documentation for a complete list of all 40+ properties.)</em></p>
+        </section>
+        
+        <section id="events">
+            <h2>Events</h2>
+            <p>Listen for user interactions and component state changes with a rich set of events.</p>
+            <ul>
+                <li><strong>User Interaction:</strong> <code>OnMessageClick</code>, <code>OnMessageLongClick</code>, <code>MessageSwiped</code>, <code>ProfilePicClicked</code>, <code>ImageClicked</code>, <code>FileClicked</code>, <code>VideoClicked</code>, <code>ReplyPreviewClicked</code>.</li>
+                <li><strong>Audio Playback:</strong> <code>AudioStartPlaying</code>, <code>AudioPaused</code>, <code>AudioStopPlaying</code>.</li>
+                <li><strong>Scrolling:</strong> <code>WhenReachTop</code>, <code>WhenReachBottom</code>.</li>
+                 <li><strong>Selection:</strong> <code>MessageSelected</code>, <code>SelectionCleared</code>.</li>
+            </ul>
+             <p><em>(See the full documentation for a complete list of all 20+ events.)</em></p>
+        </section>
+
+        <section id="add-message-json">
+            <h2>`AddMessageFromJson` Usage and Examples</h2>
+            <p>The <code>AddMessageFromJson</code> function is the most important for building a real-time chat app. It efficiently adds a single new message without redrawing the entire screen. Below are JSON examples for each message type.</p>
+
+            <div class="doc-item">
+                <h3>Text Message</h3>
+                <pre><code class="language-json">{
+  "type": "text",
+  "text": "This is a **bold** and *italic* message.",
+  "isSent": true,
+  "timestamp": "11:50 AM",
+  "name": "Mark",
+  "avatarUrl": "https://example.com/mark.png"
+}</code></pre>
+            </div>
+
+            <div class="doc-item">
+                <h3>Image with Text</h3>
+                <pre><code class="language-json">{
+  "type": "image_with_text",
+  "text": "Check out this beautiful sunset!",
+  "imagePath": "https://example.com/media/sunset.jpg",
+  "isSent": false,
+  "timestamp": "11:52 AM",
+  "name": "Sarah",
+  "avatarUrl": "https://example.com/sarah.png"
+}</code></pre>
+            </div>
+
+            <div class="doc-item">
+                <h3>File Message</h3>
+                <pre><code class="language-json">{
+  "type": "file",
+  "fileName": "Project_Report.pdf",
+  "fileSize": "2.1 MB",
+  "fileType": "PDF Document",
+  "fileSource": "https://example.com/files/report.pdf",
+  "isSent": true,
+  "timestamp": "11:55 AM",
+  "name": "Mark",
+  "avatarUrl": "https://example.com/mark.png"
+}</code></pre>
+            </div>
+
+            <div class="doc-item">
+                <h3>Voice Note Message</h3>
+                 <pre><code class="language-json">{
+  "type": "voice",
+  "audioPath": "https://example.com/audio/voicemail.mp3",
+  "isSent": false,
+  "timestamp": "11:58 AM",
+  "name": "Sarah",
+  "avatarUrl": "https://example.com/sarah.png"
+}</code></pre>
+            </div>
+
+            <div class="doc-item">
+                <h3>Video Message</h3>
+                <pre><code class="language-json">{
+  "type": "video",
+  "videoPath": "https://example.com/videos/vacation.mp4",
+  "thumbnailUrl": "https://example.com/thumbs/vacation_thumb.jpg",
+  "isSent": true,
+  "timestamp": "12:01 PM",
+  "name": "Mark",
+  "avatarUrl": "https://example.com/mark.png"
+}</code></pre>
+            </div>
+
+            <div class="doc-item">
+                <h3>Reply Message</h3>
+                <pre><code class="language-json">{
+  "type": "reply_text",
+  "text": "I agree, that sunset was amazing!",
+  "repliedToMessageId": 15,
+  "isSent": false,
+  "timestamp": "11:54 AM",
+  "name": "Sarah",
+  "avatarUrl": "https://example.com/sarah.png"
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="assets-notes">
+            <h2>Developer Notes</h2>
+            <p>For optimal performance, use <code>AddMessageFromJson</code> for incoming messages and <code>LoadChatHistoryFromJson</code> only for the initial setup. Ensure that asset paths (for images, fonts, etc.) are correct for both the Companion App and the compiled APK.</p>
+        </section>
+    </main>
+
+    <!-- PrismJS for Syntax Highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-json.min.js"></script>
+    <!-- Custom JS for Active Nav Link -->
+    <script src="script.js"></script>
+</body>
+</html>
